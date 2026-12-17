@@ -1,0 +1,16 @@
+prompt: reviewer
+part: user
+version: v1.2.0
+content_sha256: 9c5d950842c5667483279b7243283d42d129a3b40cf78ac7fc5ca4d55fe220fe
+authored: '2026-12-11'
+status: experimental
+parent_version: v1.1.0
+required_template_vars:
+  - requirements
+  - enable_split
+output_pydantic_model: ReviewResponse
+target_models:
+  - gpt-5.4-mini
+changelog: |
+  Fix to v1.1.0; the examples are unchanged.
+  - enable_split was written {enable_split}, which Jinja prints literally, so the model was never told the setting. It is now {{ enable_split | lower }} and renders as true or false.

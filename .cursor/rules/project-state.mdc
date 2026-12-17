@@ -1,0 +1,25 @@
+---
+description: Where aiswre stands against the guide, and what to build next
+alwaysApply: true
+---
+
+# aiswre project state
+
+`guide/` is the curriculum. `guide/skeleton/` is the finished reference app. The code that runs is `src/aiswre` plus `app/app.py`. This reviewer is one INCOSE node that returns `ReviewResponse`. Do not replace it with the skeleton's decomposer, five-criteria fan-out, and synthesizer.
+
+## In place (guide chapters 1–6, disk only)
+
+- `src` layout. `PROJECT_ROOT` is found from `pyproject.toml`.
+- `Settings` and `PromptConfig.from_set`. Sets: `reviewer_ver1`, `reviewer_ver2`. Prompt folders: `reviewer/system` and `reviewer/user` at v1.1.0 and v1.2.0. `load_prompt` checks `content_sha256`.
+- `RateLimitOpenAIClient` limits requests and tokens. SDK retries stay on. No telemetry hook.
+- `StandardLLMNode` validates, calls, parses JSON, retries a bad parse, and fails soft. It reads and writes `ReviewCacheManager`. `ReviewerNode` is the only concrete node. Tests use `FakeClient`.
+- The cache is disk only, under `CACHE_DIR` (`./shared/runs`). No Redis. Mode `on` reuses every node, including the one that produces the review. There is no `is_final_output` re-run.
+- `review_requirement` calls that node. The app builds one client, one cache, and one node at startup. A repeated requirement returns the stored review. No run folder is bound, so mode `off` would reuse nothing. `purge_run` is not called from the job.
+
+## Not in this app
+
+No `StateGraph`, JWT, per-job run folder, or telemetry. The upload API does not accept `cache_mode`.
+
+## Next
+
+A graph only if this review needs branches, a skip that avoids the model, or a checkpointer. `purge_run` and `start_new_run` belong with the batch loop that can reject a finished item.

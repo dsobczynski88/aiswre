@@ -1,0 +1,10 @@
+set_name: reviewer_ver1
+description: |
+  Used for a simple single prompt pair workflow to review requirements against a subset of INCOSE standards. The prompt used in this set corresponds to rich-incose-few-shot (RIF) as described in the medium article: https://medium.com/@dsobczynski88/leveraging-the-power-of-prompting-principles-to-improve-accuracy-of-requirement-statements-22e6e8039eb0. INCOSE-based rules are thoroughly described along with style guidelines and a step-by-step evaluation method. A robust example with multiple requirement revisions using INCOSE-based revision is applied. This prompt scored high when compared against other prompts on the same task.
+prompts:
+  reviewer: 
+    system: v1.1.0
+    user: v1.1.0
+status: experimental
+authored: "2026-12-09"
+parent_set:

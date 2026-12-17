@@ -1,0 +1,18 @@
+prompt: reviewer
+part: system
+version: v1.2.0
+content_sha256: 2742cf9ffebc9db798aeea8b0dff93c7288553d6eee0a7140e54524dd553c0ef
+authored: '2026-12-11'
+status: experimental
+parent_version: v1.1.0
+required_template_vars: []
+output_pydantic_model: ReviewResponse
+target_models:
+  - gpt-5.4-mini
+changelog: |
+  Wording and format fixes to v1.1.0; the rules and method are unchanged.
+  - Removed the stray commas in the issues_by_rule line of the Response Format.
+  - Added total_requirements to compliance_summary, as the examples already show.
+  - Used one spelling per rule-specific key, matching the examples: R2 passive_voice_detected (true|false), R7 vague_terms, R9 open_ended_phrases.
+  - Evaluation method step 2 read "test 2, R3"; now "test R2, R3".
+  - The closing instruction referred to a literal "{requirements}" that this message never contains; it now refers to the requirements in the user message.

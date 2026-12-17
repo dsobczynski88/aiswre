@@ -1,0 +1,14 @@
+prompt: reviewer
+part: user
+version: v1.1.0
+content_sha256: f626b5e7ddc86174e166322a6d444223209f6c1d57fbf35f2a46745495a5dd6f
+authored: '2026-12-09'
+status: experimental
+parent_version: v1.0.2
+required_template_vars:
+  - requirements
+output_pydantic_model:
+target_models:
+  - gpt-5.4-mini
+changelog: |
+  Corresponds to rich-incose-few-shot (RIF) as described in the medium article: https://medium.com/@dsobczynski88/leveraging-the-power-of-prompting-principles-to-improve-accuracy-of-requirement-statements-22e6e8039eb0. This version builds on the parent set (v1.0.2) where no examples or specific instruction details were provided.

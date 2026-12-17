@@ -1,0 +1,10 @@
+set_name: reviewer_ver2
+description: |
+  reviewer_ver1 with the prompt fixes in reviewer v1.2.0: the Response Format typos and key spellings are corrected, and enable_split is actually rendered into the user message.
+prompts:
+  reviewer:
+    system: v1.2.0
+    user: v1.2.0
+status: experimental
+authored: "2026-12-11"
+parent_set: reviewer_ver1
